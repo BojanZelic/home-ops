@@ -11,7 +11,7 @@
 persistence:
   enabled: true
   accessMode: ReadWriteOnce
-  storageClass: longhorn
+  storageClass: local-path
   size: 3Gi
 
 hostNetwork: true
