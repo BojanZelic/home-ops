@@ -1,3 +1,6 @@
+global:
+  domain: argocd.zelic.io
+
 ## Server
 server:
   ingress:
@@ -9,40 +12,23 @@ server:
     # -- Additional ingress labels
     labels: {}
     # -- Defines which ingress controller will implement the resource
-    ingressClassName: ""
+    ingressClassName: traefik
 
-    # -- List of ingress hosts
-    ## Argo Ingress.
-    ## Hostnames must be provided if Ingress is enabled.
-    ## Secrets must be manually created in the namespace
-    hosts:
-      - argocd.zelic.io
-      - argocd.internal.zelic.io
-      # - argocd.example.com
+    # -- Argo CD server hostname
+    hostname: argocd.zelic.io
 
-    # -- List of ingress paths
-    paths:
-      - /
+    # -- List of additional hostnames to be covered by ingress record
+    extraHosts:
+      - name: argocd.internal.zelic.io
+        path: /
+
+    # -- The path to Argo CD server
+    path: /
     # -- Ingress path type. One of `Exact`, `Prefix` or `ImplementationSpecific`
     pathType: Prefix
-    # -- Additional ingress paths
-    extraPaths: []
-      # - path: /*
-      #   pathType: Prefix
-      #   backend:
-      #     service:
-      #       name: ssl-redirect
-      #       port:
-      #         name: use-annotation
 
-    # -- Ingress TLS configuration
-    tls: []
-      # - secretName: your-certificate-name
-      #   hosts:
-      #     - argocd.example.com
-
-    # -- Uses `server.service.servicePortHttps` instead `server.service.servicePortHttp`
-    https: false
+    # -- Enable TLS configuration for the hostname defined at `server.ingress.hostname`
+    tls: false
 
 configs:
   params:

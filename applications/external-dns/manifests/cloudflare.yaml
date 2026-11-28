@@ -24,6 +24,7 @@ spec:
         - --exclude-domains=internal.zelic.io
         - --zone-id-filter=$(CF_ZONE_ID_FILTER) # (optional) limit to a specific zone.
         - --provider=cloudflare
+        - --policy=upsert-only
         - --cloudflare-proxied # (optional) enable the proxy feature of Cloudflare (DDOS protection, CDN...)
         env:
         - name: CF_API_KEY
