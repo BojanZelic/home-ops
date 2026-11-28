@@ -1,9 +1,0 @@
-apiVersion: samba-operator.samba.org/v1alpha1
-kind: SmbSecurityConfig
-metadata:
-  name: samba-creds
-spec:
-  mode: user
-  users:
-    secret: samba-creds
-    key: users
