@@ -17,6 +17,7 @@ spec:
       labels:
         app: papra
     spec:
+      serviceAccountName: papra
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000
@@ -46,6 +47,12 @@ spec:
               value: "true"
             - name: INGESTION_FOLDER_POST_PROCESSING_STRATEGY
               value: delete
+            - name: DOCUMENT_STORAGE_DRIVER
+              value: s3
+            - name: DOCUMENT_STORAGE_S3_BUCKET_NAME
+              value: zelic-io-papra
+            - name: DOCUMENT_STORAGE_S3_REGION
+              value: us-west-2
             - name: AUTH_SECRET
               valueFrom:
                 secretKeyRef:
