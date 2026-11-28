@@ -15,6 +15,7 @@ persistence:
   size: 3Gi
 
 hostNetwork: true
+dnsPolicy: ClusterFirstWithHostNet
 
 nodeSelector: {}
   # zwave-usb: "true"
