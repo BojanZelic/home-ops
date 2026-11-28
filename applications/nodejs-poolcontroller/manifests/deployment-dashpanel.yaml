@@ -13,7 +13,7 @@ spec:
         app: nodejs-poolcontroller-dashpanel
     spec:
       containers:
-        - image: ghcr.io/bojanzelic/nodejs-poolcontroller-dashpanel:latest
+        - image: ghcr.io/rstrouse/njspc-dash:latest
           name: nodejs-poolcontroller-dashpanel
           ports:
             - containerPort: 5150

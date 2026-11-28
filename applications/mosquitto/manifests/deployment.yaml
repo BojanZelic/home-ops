@@ -18,7 +18,9 @@ spec:
           name: mosquitto
           ports:
             - containerPort: 1883
+              hostPort: 1883
             - containerPort: 9001
+              hostPort: 9001
           command:
             - mosquitto
           args:
@@ -27,12 +29,3 @@ spec:
       securityContext:
         runAsUser: 1883
         runAsGroup: 1883
-      affinity:
-        podAntiAffinity:
-          requiredDuringSchedulingIgnoredDuringExecution:
-          - labelSelector:
-              matchExpressions:
-              - key: app
-                operator: In
-                values: [mosquitto]
-            topologyKey: kubernetes.io/hostname

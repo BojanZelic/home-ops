@@ -6,7 +6,6 @@ resources:
   - service.yaml
   - service-p.yaml
   - deployment.yaml
-  - deployment-b.yaml
 
 
 configMapGenerator:
