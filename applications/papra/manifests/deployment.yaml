@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: papra
+  namespace: papra
+  labels:
+    app: papra
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: papra
+  template:
+    metadata:
+      labels:
+        app: papra
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      containers:
+        - name: papra
+          image: ghcr.io/papra-hq/papra:latest
+          ports:
+            - name: http
+              containerPort: 1221
+              protocol: TCP
+          env:
+            - name: APP_BASE_URL
+              value: https://papra.zelic.io
+            - name: INGESTION_FOLDER_IS_ENABLED
+              value: "true"
+            - name: INGESTION_FOLDER_POST_PROCESSING_STRATEGY
+              value: delete
+            - name: AUTH_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: papra-secret
+                  key: AUTH_SECRET
+          volumeMounts:
+            - name: data
+              mountPath: /app/app-data
+            - name: consume
+              mountPath: /app/ingestion
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: papra-data
+        - name: consume
+          persistentVolumeClaim:
+            claimName: papra-consume

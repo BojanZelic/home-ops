@@ -1,0 +1,17 @@
+apiVersion: cloudflare.zelic.io/v1alpha1
+kind: CloudflareAccessApplication
+metadata:
+  name: papra
+  namespace: papra
+spec:
+  name: Papra
+  domain: papra.zelic.io
+  autoRedirectToIdentity: true
+  policies:
+    - name: Allow Home
+      decision: allow
+      include:
+        - accessGroups:
+          - valueFrom:
+              name: default-cloudflare-accessgroup
+              namespace: zero-trust-system
