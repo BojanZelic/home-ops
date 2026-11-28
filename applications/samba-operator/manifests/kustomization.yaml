@@ -4,7 +4,7 @@ kind: Kustomization
 namespace: samba-system
 
 resources:
-  - https://github.com/samba-in-kubernetes/samba-operator//config/default?ref=v0.4
+  - https://github.com/samba-in-kubernetes/samba-operator//config/default?ref=v0.8
 
 patches:
   # https://github.com/samba-in-kubernetes/samba-operator/issues/324
