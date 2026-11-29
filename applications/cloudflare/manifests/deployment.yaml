@@ -20,7 +20,7 @@ spec:
         args:
           - tunnel
           - run
-          - --url=http://traefik.kube-system.svc:80
+          - --url=http://cilium-ingress.kube-system.svc:80
           - --token=$(TUNNEL_TOKEN)
         env:
           - name: TUNNEL_TOKEN
