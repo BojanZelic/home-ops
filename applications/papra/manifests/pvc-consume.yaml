@@ -15,9 +15,9 @@ spec:
     - vers=3.0
   csi:
     driver: smb.csi.k8s.io
-    volumeHandle: 192.168.27.45#Paperless-Consume-papra
+    volumeHandle: Bojans-Mac-mini.zelic.io#Paperless-Consume-papra
     volumeAttributes:
-      source: "//192.168.27.45/Paperless-Consume"
+      source: "//Bojans-Mac-mini.zelic.io/Paperless-Consume"
     nodeStageSecretRef:
       name: smbcreds
       namespace: papra
