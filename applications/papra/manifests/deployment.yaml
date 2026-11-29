@@ -95,7 +95,7 @@ spec:
             - name: AUTO_TAGGING_ENABLED
               value: "true"
             - name: AUTO_TAGGING_MODEL
-              value: openai://openai.gpt-oss-20b-1:0
+              value: openai://google.gemma-3-4b-it
             - name: OPENAI_BASE_URL
               value: https://bedrock-runtime.us-west-2.amazonaws.com/openai/v1
             - name: OPENAI_API_KEY
