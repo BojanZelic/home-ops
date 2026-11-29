@@ -4,16 +4,21 @@ metadata:
   name: cert-manager
   namespace: argo-system
 spec:
-  project: default
-  source:
-    chart: cert-manager
-    helm:
-      parameters:
-        - name: installCRDs
-          value: "true"
-    repoURL: https://charts.jetstack.io
-    targetRevision: v1.7.1
-  destination:
+  project: home-ops
+  sources:
+    - repoURL: https://charts.jetstack.io
+      targetRevision: v1.21.3
+      chart: cert-manager
+      helm:
+        releaseName: cert-manager
+        valueFiles:
+          - $values/applications/cert-manager/values.yaml
+    - repoURL: https://github.com/BojanZelic/home-ops.git
+      targetRevision: HEAD
+      ref: values
+    - repoURL: https://github.com/BojanZelic/home-ops.git
+      path: applications/cert-manager/manifests
+      targetRevision: HEAD
   destination:
     server: https://kubernetes.default.svc
     namespace: cert-manager
@@ -21,4 +26,4 @@ spec:
     syncOptions:
       - CreateNamespace=true
     automated:
-     prune: true
+      prune: true

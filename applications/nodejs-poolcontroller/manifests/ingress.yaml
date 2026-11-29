@@ -6,6 +6,10 @@ metadata:
   name: nodejs-poolcontroller
 spec:
   ingressClassName: cilium
+  tls:
+    - hosts:
+        - nodejs-poolcontroller.zelic.io
+        - nodejs-poolcontroller.internal.zelic.io
   rules:
   - host: nodejs-poolcontroller.zelic.io
     http:

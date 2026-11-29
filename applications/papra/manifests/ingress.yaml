@@ -7,6 +7,10 @@ metadata:
     external-dns.alpha.kubernetes.io/target: 03d39176-e294-4b8a-8895-23b83f7e1063.cfargotunnel.com
 spec:
   ingressClassName: cilium
+  tls:
+    - hosts:
+        - papra.zelic.io
+        - papra.internal.zelic.io
   rules:
     - host: papra.zelic.io
       http:

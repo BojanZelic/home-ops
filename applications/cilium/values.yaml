@@ -12,6 +12,8 @@ hubble:
   enabled: false
 ingressController:
   default: true
+  defaultSecretNamespace: kube-system
+  defaultSecretName: zelic-io-wildcard-tls
   enabled: true
   loadbalancerMode: shared
 ipam:
