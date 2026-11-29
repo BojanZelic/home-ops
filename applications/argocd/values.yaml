@@ -29,6 +29,10 @@ server:
 
     # -- Enable TLS configuration for the hostname defined at `server.ingress.hostname`
     tls: false
+    extraTls:
+      - hosts:
+          - argocd.zelic.io
+          - argocd.internal.zelic.io
 
 configs:
   params:
