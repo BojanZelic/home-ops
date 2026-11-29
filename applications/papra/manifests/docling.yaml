@@ -26,19 +26,42 @@ spec:
             - name: UVICORN_WORKERS
               value: "1"
             - name: DOCLING_NUM_THREADS
-              value: "4"
+              value: "2"
+            - name: OMP_NUM_THREADS
+              value: "2"
+            - name: MKL_NUM_THREADS
+              value: "2"
+            - name: DOCLING_SERVE_ENG_LOC_NUM_WORKERS
+              value: "1"
+          resources:
+            requests:
+              memory: 1Gi
+            limits:
+              memory: 2500Mi
+          volumeMounts:
+            - name: cache
+              mountPath: /opt/app-root/src/.cache
           readinessProbe:
             httpGet:
               path: /health
               port: http
             initialDelaySeconds: 15
-            periodSeconds: 10
+            periodSeconds: 15
+            timeoutSeconds: 10
+            failureThreshold: 6
           livenessProbe:
             httpGet:
               path: /health
               port: http
             initialDelaySeconds: 30
-            periodSeconds: 20
+            periodSeconds: 30
+            timeoutSeconds: 10
+            failureThreshold: 12
+      volumes:
+        - name: cache
+          hostPath:
+            path: /var/lib/docling/cache
+            type: DirectoryOrCreate
 ---
 apiVersion: v1
 kind: Service
