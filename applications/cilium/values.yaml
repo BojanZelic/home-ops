@@ -24,12 +24,7 @@ k8sServicePort: 6443
 kubeProxyReplacement: true
 operator:
   replicas: 1
-  resources:
-    limits:
-      memory: 96Mi
 resources:
-  limits:
-    memory: 192Mi
   requests:
     cpu: 100m
     memory: 128Mi
