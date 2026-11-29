@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: papra-litestream
+  namespace: papra
+data:
+  litestream.yml: |-
+    dbs:
+      - path: /app/app-data/db/db.sqlite
+        replicas:
+          - type: s3
+            bucket: zelic-io-papra
+            path: litestream/db.sqlite
+            region: us-west-2
+            sync-interval: 1h
+            snapshot-interval: 24h
+            retention: 168h

@@ -33,6 +33,19 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /app/app-data
+        - name: init-litestream
+          image: litestream/litestream:0.3
+          args:
+            - restore
+            - -if-db-not-exists
+            - -if-replica-exists
+            - /app/app-data/db/db.sqlite
+          volumeMounts:
+            - name: data
+              mountPath: /app/app-data
+            - name: litestream
+              mountPath: /etc/litestream.yml
+              subPath: litestream.yml
       containers:
         - name: papra
           image: ghcr.io/papra-hq/papra:latest
@@ -82,6 +95,20 @@ spec:
               port: http
             initialDelaySeconds: 5
             periodSeconds: 10
+        - name: litestream
+          image: litestream/litestream:0.3
+          args:
+            - replicate
+          ports:
+            - name: metrics
+              containerPort: 9090
+              protocol: TCP
+          volumeMounts:
+            - name: data
+              mountPath: /app/app-data
+            - name: litestream
+              mountPath: /etc/litestream.yml
+              subPath: litestream.yml
       volumes:
         - name: data
           hostPath:
@@ -90,3 +117,6 @@ spec:
         - name: consume
           persistentVolumeClaim:
             claimName: papra-consume
+        - name: litestream
+          configMap:
+            name: papra-litestream
