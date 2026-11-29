@@ -1,6 +1,16 @@
 autoDirectNodeRoutes: true
+bpf:
+  ctAnyMax: 32768
+  ctTcpMax: 65536
+  lbMapMax: 16384
+  natMax: 65536
+  neighMax: 16384
+  policyMapMax: 8192
 bgpControlPlane:
   enabled: true
+extraEnv:
+  - name: GOMEMLIMIT
+    value: 150MiB
 ingressController:
   default: true
   enabled: true
@@ -17,4 +27,13 @@ k8sServicePort: 6443
 kubeProxyReplacement: true
 operator:
   replicas: 1
+  resources:
+    limits:
+      memory: 96Mi
+resources:
+  limits:
+    memory: 192Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
 routingMode: native
