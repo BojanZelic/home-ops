@@ -6,8 +6,8 @@ metadata:
 spec:
   project: home-ops
   sources:
-    - repoURL: https://bitnami-labs.github.io/sealed-secrets/
-      targetRevision: 2.7.2
+    - repoURL: registry-1.docker.io/bitnamicharts
+      targetRevision: 2.22.0
       chart: sealed-secrets
       helm:
         releaseName: sealed-secrets

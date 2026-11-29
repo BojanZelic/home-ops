@@ -1,0 +1,51 @@
+apiVersion: cilium.io/v2
+kind: CiliumBGPAdvertisement
+metadata:
+  name: zelic-k8s-bgp-adv
+  labels:
+    advertise: bgp
+spec:
+  advertisements:
+    - advertisementType: "PodCIDR"
+    - advertisementType: "Service"
+      service:
+        addresses:
+          - LoadBalancerIP
+      selector:
+        matchExpressions:
+          - key: somekey
+            operator: NotIn
+            values: ["never-used-value"]
+---
+apiVersion: cilium.io/v2
+kind: CiliumBGPPeerConfig
+metadata:
+  name: unifi-peer
+spec:
+  timers:
+    holdTimeSeconds: 9
+    keepAliveTimeSeconds: 3
+  families:
+    - afi: ipv4
+      safi: unicast
+      advertisements:
+        matchLabels:
+          advertise: bgp
+---
+apiVersion: cilium.io/v2
+kind: CiliumBGPClusterConfig
+metadata:
+  name: zelic-k8s-bgp
+spec:
+  nodeSelector:
+    matchLabels:
+      kubernetes.io/hostname: zelic-k8s
+  bgpInstances:
+    - name: "64513"
+      localASN: 64513
+      peers:
+        - name: "unifi-ucgmax"
+          peerASN: 64512
+          peerAddress: "192.168.0.1"
+          peerConfigRef:
+            name: "unifi-peer"

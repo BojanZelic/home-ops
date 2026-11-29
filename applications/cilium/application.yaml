@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cilium
+  namespace: argo-system
+spec:
+  project: home-ops
+  sources:
+    - repoURL: https://helm.cilium.io/
+      targetRevision: 1.20.5
+      chart: cilium
+      helm:
+        releaseName: cilium
+        valueFiles:
+          - $values/applications/cilium/values.yaml
+    - repoURL: https://github.com/BojanZelic/home-ops.git
+      targetRevision: HEAD
+      ref: values
+    - repoURL: https://github.com/BojanZelic/home-ops.git
+      path: applications/cilium/manifests
+      targetRevision: HEAD
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kube-system
+  syncPolicy:
+    automated:
+      prune: true

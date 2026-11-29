@@ -9,7 +9,7 @@ spec:
       kind: '*'
   description: Home K8s Cluster
   destinations:
-    - namespace: '!kube-system'
+    - namespace: '*'
       server: 'https://kubernetes.default.svc'
   namespaceResourceWhitelist:
     - group: '*'

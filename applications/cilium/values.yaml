@@ -1,0 +1,20 @@
+autoDirectNodeRoutes: true
+bgpControlPlane:
+  enabled: true
+ingressController:
+  default: true
+  enabled: true
+  loadbalancerMode: shared
+ipam:
+  mode: cluster-pool
+  operator:
+    clusterPoolIPv4MaskSize: 22
+    clusterPoolIPv4PodCIDRList:
+      - 192.168.44.0/22
+ipv4NativeRoutingCIDR: 192.168.44.0/22
+k8sServiceHost: 192.168.27.194
+k8sServicePort: 6443
+kubeProxyReplacement: true
+operator:
+  replicas: 1
+routingMode: native
