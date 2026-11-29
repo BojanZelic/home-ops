@@ -66,6 +66,18 @@ spec:
               value: zelic-io-papra
             - name: DOCUMENT_STORAGE_S3_REGION
               value: us-west-2
+            - name: DOCUMENT_STORAGE_S3_ENDPOINT
+              value: https://s3.us-west-2.amazonaws.com
+            - name: DOCUMENT_STORAGE_S3_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: papra-secret
+                  key: DOCUMENT_STORAGE_S3_ACCESS_KEY_ID
+            - name: DOCUMENT_STORAGE_S3_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: papra-secret
+                  key: DOCUMENT_STORAGE_S3_SECRET_ACCESS_KEY
             - name: AUTH_SECRET
               valueFrom:
                 secretKeyRef:
