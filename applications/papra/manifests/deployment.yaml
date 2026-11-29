@@ -60,10 +60,6 @@ spec:
               value: "true"
             - name: INGESTION_FOLDER_POST_PROCESSING_STRATEGY
               value: delete
-            - name: CONTENT_EXTRACTION_STRATEGY
-              value: docling,internal
-            - name: DOCLING_BASE_URL
-              value: http://docling.papra.svc.cluster.local:5001
             - name: DOCUMENT_STORAGE_DRIVER
               value: s3
             - name: DOCUMENT_STORAGE_S3_BUCKET_NAME
