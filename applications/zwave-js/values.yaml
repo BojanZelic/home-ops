@@ -82,8 +82,8 @@ podSecurityContext: {}
 
   # fsGroup: 2000
 
-securityContext:
-  privileged: true
+securityContext: {}
+  # privileged: true
   # capabilities:
   #   drop:
   #   - ALL
@@ -94,7 +94,7 @@ securityContext:
 persistence:
   # -- enable persistent volume, otherwise use empty dir
   enabled: true
-  storageClass: longhorn
+  storageClass: local-path
   size: 1Gi
   accessMode: ReadWriteOnce
   # existingClaim: my-claim
@@ -103,11 +103,12 @@ persistence:
   # -- Optionally specify a subPath
   # subPath: /path/to/config
 
-# -- Support custom usb device
-usbDevice: /dev/serial/by-id/usb-Zooz_800_Z-Wave_Stick_533D004242-if00
+# -- Support custom usb device (using TCP serial bridge on Mac host)
+# usbDevice: /dev/serial/by-id/usb-Zooz_800_Z-Wave_Stick_533D004242-if00
 
 ingress:
   enabled: true
+  className: cilium
   annotations: 
     external-dns.alpha.kubernetes.io/target: 03d39176-e294-4b8a-8895-23b83f7e1063.cfargotunnel.com
   hosts:
@@ -125,8 +126,8 @@ resources:
   requests:
     memory: 192Mi
 
-nodeSelector:
-  zwave-usb: "true"
+nodeSelector: {}
+  # zwave-usb: "true"
 
 tolerations: []
 
