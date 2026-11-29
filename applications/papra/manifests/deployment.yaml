@@ -34,7 +34,7 @@ spec:
             - name: data
               mountPath: /app/app-data
         - name: init-litestream
-          image: litestream/litestream:0.3
+          image: litestream/litestream:0.5.18
           args:
             - restore
             - -if-db-not-exists
@@ -96,7 +96,7 @@ spec:
             initialDelaySeconds: 5
             periodSeconds: 10
         - name: litestream
-          image: litestream/litestream:0.3
+          image: litestream/litestream:0.5.18
           args:
             - replicate
           ports:
