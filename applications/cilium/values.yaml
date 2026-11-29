@@ -8,9 +8,6 @@ bpf:
   policyMapMax: 8192
 bgpControlPlane:
   enabled: true
-extraEnv:
-  - name: GOMEMLIMIT
-    value: 150MiB
 ingressController:
   default: true
   enabled: true
