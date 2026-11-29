@@ -58,6 +58,13 @@ spec:
                 secretKeyRef:
                   name: papra-secret
                   key: AUTH_SECRET
+            - name: AUTH_PROVIDERS_EMAIL_IS_ENABLED
+              value: "false"
+            - name: AUTH_PROVIDERS_CUSTOMS
+              valueFrom:
+                secretKeyRef:
+                  name: papra-secret
+                  key: AUTH_PROVIDERS_CUSTOMS
           volumeMounts:
             - name: data
               mountPath: /app/app-data
