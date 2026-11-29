@@ -31,3 +31,7 @@ resources:
     cpu: 100m
     memory: 128Mi
 routingMode: native
+# single-node homelab: default endpoint-create limiter (CNI 429 "putEndpointIdTooManyRequests")
+# is hit when every pod is recreated at once after an agent/API-server restart
+extraConfig:
+  api-rate-limit: "endpoint-create=rate-limit:50/s,rate-burst:100,max-parallel-requests:50"
