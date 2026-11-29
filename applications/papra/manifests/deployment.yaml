@@ -78,6 +78,19 @@ spec:
                 secretKeyRef:
                   name: papra-secret
                   key: AUTH_PROVIDERS_CUSTOMS
+            - name: AI_IS_ENABLED
+              value: "true"
+            - name: AUTO_TAGGING_ENABLED
+              value: "true"
+            - name: AUTO_TAGGING_MODEL
+              value: openai://openai.gpt-oss-20b-1:0
+            - name: OPENAI_BASE_URL
+              value: https://bedrock-runtime.us-west-2.amazonaws.com/openai/v1
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: papra-secret
+                  key: OPENAI_API_KEY
           volumeMounts:
             - name: data
               mountPath: /app/app-data
