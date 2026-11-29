@@ -82,8 +82,8 @@ podSecurityContext: {}
 
   # fsGroup: 2000
 
-securityContext: {}
-  # privileged: true
+securityContext:
+  privileged: true
   # capabilities:
   #   drop:
   #   - ALL
@@ -103,8 +103,8 @@ persistence:
   # -- Optionally specify a subPath
   # subPath: /path/to/config
 
-# -- Support custom usb device (using TCP serial bridge on Mac host)
-# usbDevice: /dev/serial/by-id/usb-Zooz_800_Z-Wave_Stick_533D004242-if00
+# -- Support custom usb device
+usbDevice: /dev/ttyACM0
 
 ingress:
   enabled: true
