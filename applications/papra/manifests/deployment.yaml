@@ -26,13 +26,15 @@ spec:
       initContainers:
         - name: fix-permissions
           image: busybox:1.37
-          command: ["sh", "-c", "chown -R 1000:1000 /app/app-data"]
+          command: ["sh", "-c", "chown -R 1000:1000 /app/app-data /app/ingestion"]
           securityContext:
             runAsNonRoot: false
             runAsUser: 0
           volumeMounts:
             - name: data
               mountPath: /app/app-data
+            - name: consume
+              mountPath: /app/ingestion
         - name: init-litestream
           image: litestream/litestream:0.5.18
           args:
@@ -140,8 +142,9 @@ spec:
             path: /var/lib/papra/data
             type: DirectoryOrCreate
         - name: consume
-          persistentVolumeClaim:
-            claimName: papra-consume
+          hostPath:
+            path: /var/lib/papra/consume
+            type: DirectoryOrCreate
         - name: litestream
           configMap:
             name: papra-litestream

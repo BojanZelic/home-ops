@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: papra-smb
+  namespace: papra
+  labels:
+    app: papra-smb
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: papra-smb
+  template:
+    metadata:
+      labels:
+        app: papra-smb
+    spec:
+      containers:
+        - name: samba
+          image: dockurr/samba:latest
+          ports:
+            - name: smb
+              containerPort: 445
+              protocol: TCP
+          env:
+            - name: NAME
+              value: papra-smb
+            - name: UID
+              value: "1000"
+            - name: GID
+              value: "1000"
+            - name: USER
+              valueFrom:
+                secretKeyRef:
+                  name: papra-smb-creds
+                  key: USER
+            - name: PASS
+              valueFrom:
+                secretKeyRef:
+                  name: papra-smb-creds
+                  key: PASS
+          volumeMounts:
+            - name: consume
+              mountPath: /storage
+      volumes:
+        - name: consume
+          hostPath:
+            path: /var/lib/papra/consume
+            type: DirectoryOrCreate
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: papra-smb
+  namespace: papra
+  labels:
+    app: papra-smb
+spec:
+  type: LoadBalancer
+  ports:
+    - name: smb
+      port: 445
+      targetPort: smb
+      protocol: TCP
+  selector:
+    app: papra-smb
