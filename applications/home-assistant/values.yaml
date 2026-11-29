@@ -16,6 +16,12 @@ persistence:
 
 hostNetwork: true
 dnsPolicy: ClusterFirstWithHostNet
+# ndots:5 + the node's search domain (zelic.io) makes musl/python getaddrinfo fail
+# for FQDNs (e.g. mosquitto.mqtt.svc.cluster.local) on hostNetwork
+dnsConfig:
+  options:
+    - name: ndots
+      value: "1"
 
 nodeSelector: {}
   # zwave-usb: "true"

@@ -8,6 +8,8 @@ bpf:
   policyMapMax: 8192
 bgpControlPlane:
   enabled: true
+hubble:
+  enabled: false
 ingressController:
   default: true
   enabled: true
