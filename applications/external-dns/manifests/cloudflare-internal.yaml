@@ -18,13 +18,16 @@ spec:
       - name: external-dns
         image: registry.k8s.io/external-dns/external-dns
         args:
-        - --source=service # ingress is also possible
+        - --source=service
+        - --source=ingress
         - --domain-filter=internal.zelic.io # (optional) limit to only example.com domains; change to match the zone created above.
         #- --exclude-domains=internal.zelic.io
         - --zone-id-filter=$(CF_ZONE_ID_FILTER) # (optional) limit to a specific zone.
         - --provider=cloudflare
         - --policy=upsert-only
         - --enable-legacy-annotation-prefix
+        - --default-targets=192.168.40.11
+        - --force-default-targets
         #- --cloudflare-proxied # (optional) enable the proxy feature of Cloudflare (DDOS protection, CDN...)
         env:
         - name: CF_API_KEY

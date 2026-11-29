@@ -1,0 +1,11 @@
+apiVersion: tailscale.com/v1alpha1
+kind: Connector
+metadata:
+  name: home-subnet
+spec:
+  hostname: zelic-k8s-router
+  tags:
+    - tag:k8s
+  subnetRouter:
+    advertiseRoutes:
+      - 192.168.40.0/24

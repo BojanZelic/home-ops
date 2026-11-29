@@ -17,3 +17,13 @@ spec:
               number: 5150
         path: /
         pathType: Prefix
+  - host: nodejs-poolcontroller.internal.zelic.io
+    http:
+      paths:
+      - backend:
+          service:
+            name: nodejs-poolcontroller-dashpanel
+            port:
+              number: 5150
+        path: /
+        pathType: Prefix
