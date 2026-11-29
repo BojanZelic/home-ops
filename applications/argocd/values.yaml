@@ -40,6 +40,7 @@ configs:
       issuer: https://bojanzelic.cloudflareaccess.com/cdn-cgi/access/sso/oidc/71a2dfca499d14362d807ed35dc8b80617fdd612e2812ee2450a61253c589bdf
       clientID: 71a2dfca499d14362d807ed35dc8b80617fdd612e2812ee2450a61253c589bdf
       clientSecret: $argocd-oidc-secret:oidc.cloudflare.clientSecret
+      enablePKCEAuthentication: true
       requestedScopes:
         - openid
         - profile
