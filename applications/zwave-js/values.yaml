@@ -82,8 +82,8 @@ podSecurityContext: {}
 
   # fsGroup: 2000
 
-securityContext:
-  privileged: true
+securityContext: {}
+  # privileged: true
   # capabilities:
   #   drop:
   #   - ALL
@@ -103,8 +103,8 @@ persistence:
   # -- Optionally specify a subPath
   # subPath: /path/to/config
 
-# -- Support custom usb device
-usbDevice: /dev/ttyACM0
+# -- Support custom usb device (using socat TCP serial bridge on Mac host)
+# usbDevice: /dev/ttyACM0
 
 ingress:
   enabled: true
