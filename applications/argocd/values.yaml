@@ -45,6 +45,4 @@ configs:
         - profile
         - email
   rbac:
-    scopes: "[email]"
-    policy.csv: |
-      g, bnzelic@gmail.com, role:admin
+    policy.default: role:admin
