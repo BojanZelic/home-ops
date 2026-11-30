@@ -20,7 +20,9 @@ spec:
         args:
           - tunnel
           - run
-          - --url=http://cilium-ingress.kube-system.svc:80
+          - --url=https://cilium-ingress.kube-system.svc:443
+          - --origin-server-name=argocd.zelic.io
+          - --no-tls-verify
           - --token=$(TUNNEL_TOKEN)
         env:
           - name: TUNNEL_TOKEN
