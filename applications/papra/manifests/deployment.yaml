@@ -64,6 +64,8 @@ spec:
               value: delete
             - name: DOCUMENT_STORAGE_DRIVER
               value: s3
+            - name: DOCUMENT_STORAGE_MAX_UPLOAD_SIZE
+              value: "104857600"
             - name: DOCUMENT_STORAGE_S3_BUCKET_NAME
               value: zelic-io-papra
             - name: DOCUMENT_STORAGE_S3_REGION
