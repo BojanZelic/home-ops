@@ -7,7 +7,7 @@ spec:
   project: home-ops
   sources:
     - repoURL: https://argoproj.github.io/argo-helm
-      targetRevision: 10.20.2
+      targetRevision: 10.20.9
       chart: argo-cd
       helm:
         releaseName: argo
