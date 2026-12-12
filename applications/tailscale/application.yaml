@@ -7,7 +7,7 @@ spec:
   project: home-ops
   sources:
     - repoURL: https://pkgs.tailscale.com/helmcharts
-      targetRevision: 1.104.7
+      targetRevision: 1.106.5
       chart: tailscale-operator
       helm:
         releaseName: tailscale-operator
