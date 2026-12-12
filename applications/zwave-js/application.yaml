@@ -7,7 +7,7 @@ spec:
   project: home-ops
   sources:
     - repoURL: https://charts.ar80.eu
-      targetRevision: 0.10.1
+      targetRevision: 0.11.0
       chart: zwave-js-ui
       helm:
         releaseName: zwave-js-ui
