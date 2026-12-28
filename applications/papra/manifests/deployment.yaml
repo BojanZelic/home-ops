@@ -89,11 +89,23 @@ spec:
                   key: AUTH_SECRET
             - name: AUTH_PROVIDERS_EMAIL_IS_ENABLED
               value: "false"
-            - name: AUTH_PROVIDERS_CUSTOMS
+            - name: CF_OIDC_CLIENT_ID
               valueFrom:
                 secretKeyRef:
-                  name: papra-secret
-                  key: AUTH_PROVIDERS_CUSTOMS
+                  name: papra-oidc
+                  key: clientId
+            - name: CF_OIDC_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: papra-oidc
+                  key: clientSecret
+            - name: CF_OIDC_DISCOVERY_URL
+              valueFrom:
+                secretKeyRef:
+                  name: papra-oidc
+                  key: discoveryUrl
+            - name: AUTH_PROVIDERS_CUSTOMS
+              value: '[{"providerId":"cloudflare","providerName":"Cloudflare Access","clientId":"$(CF_OIDC_CLIENT_ID)","clientSecret":"$(CF_OIDC_CLIENT_SECRET)","type":"oidc","discoveryUrl":"$(CF_OIDC_DISCOVERY_URL)","scopes":["openid","profile","email"],"pkce":true}]'
             - name: AI_IS_ENABLED
               value: "true"
             - name: AUTO_TAGGING_ENABLED

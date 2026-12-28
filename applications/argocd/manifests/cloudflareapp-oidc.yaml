@@ -23,6 +23,10 @@ spec:
       - profile
     allowPkceWithoutClientSecret: true
     accessTokenLifetime: 5m
+    secretTemplate:
+      metadata:
+        labels:
+          app.kubernetes.io/part-of: argocd
   policies:
     - name: Allow Home
       decision: allow

@@ -41,9 +41,9 @@ configs:
     url: https://argocd.zelic.io
     oidc.config: |
       name: Cloudflare Access
-      issuer: https://bojanzelic.cloudflareaccess.com/cdn-cgi/access/sso/oidc/71a2dfca499d14362d807ed35dc8b80617fdd612e2812ee2450a61253c589bdf
-      clientID: 71a2dfca499d14362d807ed35dc8b80617fdd612e2812ee2450a61253c589bdf
-      clientSecret: $argocd-oidc-secret:oidc.cloudflare.clientSecret
+      issuer: https://bojanzelic.cloudflareaccess.com/cdn-cgi/access/sso/oidc/4c7c4d85e4e54b726471d6c421c10dd3daced81e05cc93d16ecdb47551243a7d
+      clientID: 4c7c4d85e4e54b726471d6c421c10dd3daced81e05cc93d16ecdb47551243a7d
+      clientSecret: $argocd-oidc:clientSecret
       enablePKCEAuthentication: true
       requestedScopes:
         - openid
