@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: scrypted
+  namespace: scrypted
+  labels:
+    app: scrypted
+spec:
+  type: ClusterIP
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP
+    - name: https
+      port: 10443
+      targetPort: https
+      protocol: TCP
+  selector:
+    app: scrypted

@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: scrypted
+  namespace: argo-system
+spec:
+  project: home-ops
+  source:
+    repoURL: https://github.com/BojanZelic/home-ops.git
+    path: applications/scrypted/manifests
+    targetRevision: HEAD
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: scrypted
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

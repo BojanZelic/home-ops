@@ -1,0 +1,70 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scrypted
+  namespace: scrypted
+  labels:
+    app: scrypted
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: scrypted
+  template:
+    metadata:
+      labels:
+        app: scrypted
+    spec:
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      dnsConfig:
+        options:
+          - name: ndots
+            value: "1"
+      containers:
+        - name: scrypted
+          image: ghcr.io/koush/scrypted:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: TZ
+              value: America/Phoenix
+          ports:
+            - name: http
+              containerPort: 11080
+              protocol: TCP
+            - name: https
+              containerPort: 10443
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 11080
+              scheme: HTTP
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 6
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 11080
+              scheme: HTTP
+            initialDelaySeconds: 45
+            periodSeconds: 20
+            timeoutSeconds: 3
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 1536Mi
+          volumeMounts:
+            - name: data
+              mountPath: /server/volume
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: scrypted-data
