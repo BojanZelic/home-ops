@@ -25,7 +25,7 @@ env:
 
 initContainers:
   - name: install-auth-oidc
-    image: alpine:3.21
+    image: alpine:3.25
     command: ["/bin/sh", "-c"]
     args:
       - |
