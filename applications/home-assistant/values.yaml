@@ -6,6 +6,39 @@
 #   # -- Set the container timezone
 #   TZ: UTC
 
+env:
+  - name: CF_OIDC_CLIENT_ID
+    valueFrom:
+      secretKeyRef:
+        name: home-assistant-oidc
+        key: clientId
+  - name: CF_OIDC_CLIENT_SECRET
+    valueFrom:
+      secretKeyRef:
+        name: home-assistant-oidc
+        key: clientSecret
+  - name: CF_OIDC_DISCOVERY_URL
+    valueFrom:
+      secretKeyRef:
+        name: home-assistant-oidc
+        key: discoveryUrl
+
+initContainers:
+  - name: install-auth-oidc
+    image: alpine:3.21
+    command: ["/bin/sh", "-c"]
+    args:
+      - |
+        set -e
+        apk add --no-cache curl unzip
+        rm -rf /auth_oidc/*
+        curl -fsSL "https://github.com/christiaangoossens/hass-oidc-auth/releases/download/v1.4.0/hass-oidc-auth.zip" -o /tmp/hass-oidc-auth.zip
+        unzip -oq /tmp/hass-oidc-auth.zip -d /auth_oidc
+        rm -f /tmp/hass-oidc-auth.zip
+    volumeMounts:
+      - name: auth-oidc
+        mountPath: /auth_oidc
+
 # -- Configure persistence settings for the chart under this key.
 # @default -- See values.yaml
 persistence:
@@ -60,13 +93,17 @@ configuration:
     - 192.168.0.0/16
     - 127.0.0.0/8
 
-# additionalVolumes:
-#   - hostPath:
-#       path: >-
-#         /dev/serial/by-id/usb-Zooz_800_Z-Wave_Stick_533D004242-if00
-#       type: CharDevice
-#     name: usb
+additionalVolumes:
+  - name: auth-oidc
+    emptyDir: {}
+  - name: auth-oidc-config
+    configMap:
+      name: home-assistant-oidc-config
 
-# additionalMounts:
-#   - mountPath: /dev/ttyACM0
-#     name: usb
+additionalMounts:
+  - name: auth-oidc
+    mountPath: /config/custom_components/auth_oidc
+  - name: auth-oidc-config
+    mountPath: /config/auth_oidc.yaml
+    subPath: auth_oidc.yaml
+    readOnly: true

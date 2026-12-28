@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: home-assistant-oidc-config
+  namespace: home-assistant
+data:
+  auth_oidc.yaml: |
+    client_id: !env_var CF_OIDC_CLIENT_ID
+    client_secret: !env_var CF_OIDC_CLIENT_SECRET
+    discovery_url: !env_var CF_OIDC_DISCOVERY_URL
+    display_name: "Cloudflare Access"
+    id_token_signing_alg: "RS256"
+    additional_scopes:
+      - email
+    features:
+      include_groups_scope: false
+      force_https: true
+    claims:
+      display_name: "name"
+      username: "email"
