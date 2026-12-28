@@ -1,0 +1,32 @@
+apiVersion: cloudflare.zelic.io/v1alpha1
+kind: CloudflareAccessApplication
+metadata:
+  name: papra-oidc
+  namespace: papra
+spec:
+  name: Papra OIDC
+  type: saas
+  appLauncherVisible: false
+  autoRedirectToIdentity: false
+  saasApp:
+    authType: oidc
+    redirectUris:
+      - https://papra.zelic.io/api/auth/oauth2/callback/cloudflare
+      - https://papra.internal.zelic.io/api/auth/oauth2/callback/cloudflare
+    grantTypes:
+      - authorization_code
+      - authorization_code_with_pkce
+    scopes:
+      - openid
+      - email
+      - profile
+    allowPkceWithoutClientSecret: false
+    accessTokenLifetime: 5m
+  policies:
+    - name: Allow Home
+      decision: allow
+      include:
+        - accessGroups:
+            - valueFrom:
+                name: default-cloudflare-accessgroup
+                namespace: zero-trust-system

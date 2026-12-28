@@ -1,0 +1,33 @@
+apiVersion: cloudflare.zelic.io/v1alpha1
+kind: CloudflareAccessApplication
+metadata:
+  name: home-assistant-oidc
+  namespace: home-assistant
+spec:
+  name: Home Assistant OIDC
+  type: saas
+  appLauncherVisible: true
+  autoRedirectToIdentity: false
+  saasApp:
+    authType: oidc
+    appLauncherUrl: https://home-assistant.zelic.io
+    redirectUris:
+      - https://home-assistant.zelic.io/auth/oidc/callback
+      - https://homeassistant.internal.zelic.io/auth/oidc/callback
+    grantTypes:
+      - authorization_code
+      - authorization_code_with_pkce
+    scopes:
+      - openid
+      - email
+      - profile
+    allowPkceWithoutClientSecret: false
+    accessTokenLifetime: 5m
+  policies:
+    - name: Allow Home
+      decision: allow
+      include:
+        - accessGroups:
+            - valueFrom:
+                name: default-cloudflare-accessgroup
+                namespace: zero-trust-system

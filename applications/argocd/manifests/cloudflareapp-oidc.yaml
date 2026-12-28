@@ -1,0 +1,33 @@
+apiVersion: cloudflare.zelic.io/v1alpha1
+kind: CloudflareAccessApplication
+metadata:
+  name: argocd-oidc
+  namespace: argo-system
+spec:
+  name: ArgoCD OIDC
+  type: saas
+  appLauncherVisible: false
+  autoRedirectToIdentity: false
+  saasApp:
+    authType: oidc
+    redirectUris:
+      - https://argocd.zelic.io/auth/callback
+      - https://argocd.internal.zelic.io/auth/callback
+      - http://localhost:8085/auth/callback
+    grantTypes:
+      - authorization_code
+      - authorization_code_with_pkce
+    scopes:
+      - openid
+      - email
+      - profile
+    allowPkceWithoutClientSecret: true
+    accessTokenLifetime: 5m
+  policies:
+    - name: Allow Home
+      decision: allow
+      include:
+        - accessGroups:
+            - valueFrom:
+                name: default-cloudflare-accessgroup
+                namespace: zero-trust-system
