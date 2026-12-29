@@ -55,6 +55,9 @@ kind: Service
 metadata:
   name: papra-smb
   namespace: papra
+  annotations:
+    external-dns.alpha.kubernetes.io/hostname: papra-smb.zelic.io
+    external-dns.alpha.kubernetes.io/cloudflare-proxied: "false"
   labels:
     app: papra-smb
 spec:
