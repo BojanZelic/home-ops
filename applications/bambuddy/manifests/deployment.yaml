@@ -1,0 +1,111 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bambuddy
+  namespace: bambuddy
+  labels:
+    app: bambuddy
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: bambuddy
+  template:
+    metadata:
+      labels:
+        app: bambuddy
+    spec:
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      dnsConfig:
+        options:
+          - name: ndots
+            value: "1"
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: bambuddy
+          image: ghcr.io/maziggy/bambuddy:1.4.1
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            capabilities:
+              add:
+                - NET_BIND_SERVICE
+          ports:
+            - name: http
+              containerPort: 8000
+              protocol: TCP
+          env:
+            - name: TZ
+              value: America/Phoenix
+            - name: PUID
+              value: "1000"
+            - name: PGID
+              value: "1000"
+            - name: PORT
+              value: "8000"
+            - name: APP_URL
+              value: https://bambuddy.zelic.io
+            - name: BAMBUDDY_OIDC_NAME
+              value: Cloudflare Access
+            - name: BAMBUDDY_OIDC_ISSUER_URL
+              valueFrom:
+                secretKeyRef:
+                  name: bambuddy-oidc
+                  key: issuer
+            - name: BAMBUDDY_OIDC_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: bambuddy-oidc
+                  key: clientId
+            - name: BAMBUDDY_OIDC_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: bambuddy-oidc
+                  key: clientSecret
+            - name: BAMBUDDY_OIDC_SCOPES
+              value: openid email profile
+            - name: BAMBUDDY_OIDC_ENABLED
+              value: "true"
+            - name: BAMBUDDY_OIDC_AUTO_CREATE_USERS
+              value: "true"
+            - name: BAMBUDDY_OIDC_DEFAULT_GROUP
+              value: Administrators
+            - name: BAMBUDDY_OIDC_REQUIRE_EMAIL_VERIFIED
+              value: "false"
+            - name: BAMBUDDY_OIDC_AUTOLOGIN
+              value: "false"
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
+              subPath: data
+            - name: data
+              mountPath: /app/logs
+              subPath: logs
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 6
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 30
+            periodSeconds: 20
+            timeoutSeconds: 3
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 1Gi
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: bambuddy-data

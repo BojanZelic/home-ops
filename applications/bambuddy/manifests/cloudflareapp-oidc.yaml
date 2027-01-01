@@ -1,0 +1,32 @@
+apiVersion: cloudflare.zelic.io/v1alpha1
+kind: CloudflareAccessApplication
+metadata:
+  name: bambuddy-oidc
+  namespace: bambuddy
+spec:
+  name: Bambuddy OIDC
+  type: saas
+  appLauncherVisible: false
+  autoRedirectToIdentity: false
+  saasApp:
+    authType: oidc
+    redirectUris:
+      - https://bambuddy.zelic.io/api/v1/auth/oidc/callback
+      - https://bambuddy.internal.zelic.io/api/v1/auth/oidc/callback
+    grantTypes:
+      - authorization_code
+      - authorization_code_with_pkce
+    scopes:
+      - openid
+      - email
+      - profile
+    allowPkceWithoutClientSecret: false
+    accessTokenLifetime: 5m
+  policies:
+    - name: Allow Home
+      decision: allow
+      include:
+        - accessGroups:
+            - valueFrom:
+                name: default-cloudflare-accessgroup
+                namespace: zero-trust-system
