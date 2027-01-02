@@ -1,0 +1,90 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bambu-studio-api
+  namespace: bambuddy
+  labels:
+    app: bambu-studio-api
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: bambu-studio-api
+  template:
+    metadata:
+      labels:
+        app: bambu-studio-api
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: bambu-studio-api
+          image: ghcr.io/bojanzelic/bambu-studio-api:bambuddy-1.4.1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 3000
+              protocol: TCP
+          env:
+            - name: TZ
+              value: America/Phoenix
+            - name: NODE_ENV
+              value: production
+            - name: PORT
+              value: "3000"
+            - name: MAX_MODEL_UPLOAD_MB
+              value: "512"
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
+            - name: tmp
+              mountPath: /tmp
+          # /health spawns `bambu-studio --help` on every request, so run it
+          # once at startup and use lightweight tcpSocket probes afterward.
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 10
+            failureThreshold: 12
+          readinessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 15
+            timeoutSeconds: 3
+          livenessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 30
+            timeoutSeconds: 3
+          resources:
+            requests:
+              cpu: 25m
+              memory: 64Mi
+            limits:
+              memory: 1536Mi
+      volumes:
+        - name: data
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bambu-studio-api
+  namespace: bambuddy
+  labels:
+    app: bambu-studio-api
+spec:
+  type: ClusterIP
+  ports:
+    - name: http
+      port: 3001
+      targetPort: http
+      protocol: TCP
+  selector:
+    app: bambu-studio-api

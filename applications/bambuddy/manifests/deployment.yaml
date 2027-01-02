@@ -47,6 +47,8 @@ spec:
               value: "8000"
             - name: APP_URL
               value: https://bambuddy.zelic.io
+            - name: BAMBU_STUDIO_API_URL
+              value: http://bambu-studio-api.bambuddy.svc.cluster.local:3001
             - name: BAMBUDDY_OIDC_NAME
               value: Cloudflare Access
             - name: BAMBUDDY_OIDC_ISSUER_URL
